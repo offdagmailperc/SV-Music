@@ -3,37 +3,34 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Login Screen</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="shortcut icon" href="favicon.png">
+  <title>Sign Up</title>
+  <link rel="stylesheet" href="signup.css">
+  <script type="text/javascript" src="validation.js" defer></script>
 </head>
 <body>
-  <a href="index.html">
-    <img src="favicrop.png" width="150">
-  </a>
-  <h1>Pretend there's something <span>cool</span> here</h1>
-  <hr>
-  <h4>Click the skeleton for robux!!!!</h4>
-  <a href="https://djmag.com/news/spotifys-daniel-ek-leads-eu600-million-investment-ai-military-defence-company" target="_blank">
-    <img src="yuhhhhh.jpg" height="300" alt="Really cool skeleton image" title="Click for free robux">
-  </a>
-  <br>
-  <a href="mailto:office@spotify.com" target=_self title="Send them an email and maybe they'll change their minds"> Spotify Email for no particular reason</a>
-  <br>
-  <hr>
-  <a href="index.html" target=_self title="Home"> Home </a>
-  <br/>
-  <audio preload="metadata" controls src="father.mp3"></audio>
-  <form action="logins.php" method="post">
-    <label for="username">Username:
-    </label>
-    <input type="text" id="username" name="username" placeholder="type it here" required>
-    <form>
-      <label for="password">Password:
-      </label>
-      <input type="password" id="password" name="password" placeholder="yeah" required maxlength="15">
-      <input type="submit">
+  <div class="wrapper">
+    <a href="index.html">
+      <img src="favicrop.png" width="200">
+    </a>
+    <h1>Log In</h1>
+    <hr>
+    <p id="error-message"></p>
+    <form id="form">
+      <div>
+        <label for="username-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M480-480q-66 0-113-47t-47-113q0-66 47-113t113-47q66 0 113 47t47 113q0 66-47 113t-113 47ZM160-160v-112q0-34 17.5-62.5T224-378q62-31 126-46.5T480-440q66 0 130 15.5T736-378q29 15 46.5 43.5T800-272v112H160Z"/></svg>
+        </label>
+        <input type="text" name="username" id="username-input" placeholder="Username">
+      </div>
+      <div>
+        <label for="password-input">
+          <svg xmlns="http://www.w3.org/2000/svg" height="24" viewBox="0 -960 960 960" width="24"><path d="M240-80q-33 0-56.5-23.5T160-160v-400q0-33 23.5-56.5T240-640h40v-80q0-83 58.5-141.5T480-920q83 0 141.5 58.5T680-720v80h40q33 0 56.5 23.5T800-560v400q0 33-23.5 56.5T720-80H240Zm240-200q33 0 56.5-23.5T560-360q0-33-23.5-56.5T480-440q-33 0-56.5 23.5T400-360q0 33 23.5 56.5T480-280ZM360-640h240v-80q0-50-35-85t-85-35q-50 0-85 35t-35 85v80Z"/></svg>
+        </label>
+        <input type="password" name="password" id="password-input" placeholder="Password">
+      </div>
+      <button type="submit">Log In</button>
     </form>
-  </form>
-  </body>
+    <p>Don't have an Account? <a href="signup.html">Sign Up</a> </p>
+  </div>
+</body>
 </html>

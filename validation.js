@@ -52,7 +52,7 @@ function getLoginFormErrors(username, password){
   let errors = []
 
   if(username === '' || email == null){
-    errors.push('Email is required')
+    errors.push('Username is required')
     username_input.parentElement.classList.add('incorrect')
   }
   if(password === '' || password == null){
