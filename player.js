@@ -9,44 +9,51 @@ const trackTitleEl = document.getElementById("trackTitle");
 const trackArtistEl = document.getElementById("trackArtist");
 const coverArtImage = document.getElementById("coverArtImage");
 const playlistContainer = document.getElementById("playlist");
-const customPlaylistSelect = document.getElementById("customPlaylistSelect");
-const deletePlaylistBtn = document.getElementById("deletePlaylistBtn");
-const targetPlaylistSelect = document.getElementById("targetPlaylistSelect");
 
 const defaultCover = "federal.png";
-const STORAGE_KEY = "svmusic_custom_playlists";
-const allTracks = [
-  { title: "Runner", artist: "SINN6R", src: "Test music/Runner [7IOp-vJkuFk].m4a", youtubeId: "7IOp-vJkuFk", coverArt: defaultCover },
-  { title: "Fuk The City", artist: "SINN6R", src: "Test music/Fuk The City [OWXRVo3XC6Y].m4a", youtubeId: "OWXRVo3XC6Y", coverArt: defaultCover },
-  { title: "Me & You", artist: "SINN6R", src: "Test music/Me & You [ehC8KIiR3QI].m4a", youtubeId: "ehC8KIiR3QI", coverArt: defaultCover },
-  { title: "Shoebox", artist: "SINN6R", src: "Test music/Shoebox [nYEYiokn7Ug].m4a", youtubeId: "nYEYiokn7Ug", coverArt: defaultCover },
-  { title: "5 Geez", artist: "SINN6R", src: "Test music/5 Geez [ig_GDn1ZnB4].m4a", youtubeId: "ig_GDn1ZnB4", coverArt: defaultCover },
-  { title: "Chilli", artist: "SINN6R", src: "Test music/Chilli [lfSPxpuiuFg].m4a", youtubeId: "lfSPxpuiuFg", coverArt: defaultCover },
-  { title: "Personally", artist: "SINN6R", src: "Test music/Personally [BW6b5Qh3vYg].m4a", youtubeId: "BW6b5Qh3vYg", coverArt: defaultCover }, 
-  { title: "K On A Box", artist: "SINN6R", src: "Test music/K On A Box [El4063uHaOY].m4a", youtubeId: "El4063uHaOY", coverArt: defaultCover },
-  { title: "Dolls On The Floor", artist: "SINN6R", src: "Test music/Dolls On The Floor [g4m3xqYbWtY].m4a", youtubeId: "g4m3xqYbWtY", coverArt: defaultCover },
-  { title: "Label Dinner", artist: "SINN6R", src: "Test music/Label Dinner [Dkd9jBvRjUE].m4a", youtubeId: "Dkd9jBvRjUE", coverArt: defaultCover },
+const federalCover = defaultCover;
+const fatherCover = "father.jpg";
+const bbmCover = "bbm.jpg";
+
+const federalTracks = [
+  { title: "Runner", artist: "SINN6R", src: "Test music/federal/Runner [7IOp-vJkuFk].m4a", youtubeId: "7IOp-vJkuFk", coverArt: federalCover },
+  { title: "F The City", artist: "SINN6R", src: "Test music/federal/Fuk The City [OWXRVo3XC6Y].m4a", youtubeId: "OWXRVo3XC6Y", coverArt: federalCover },
+  { title: "Me & You", artist: "SINN6R", src: "Test music/federal/Me & You [ehC8KIiR3QI].m4a", youtubeId: "ehC8KIiR3QI", coverArt: federalCover },
+  { title: "Shoebox", artist: "SINN6R", src: "Test music/federal/Shoebox [nYEYiokn7Ug].m4a", youtubeId: "nYEYiokn7Ug", coverArt: federalCover },
+  { title: "5 Geez", artist: "SINN6R", src: "Test music/federal/5 Geez [ig_GDn1ZnB4].m4a", youtubeId: "ig_GDn1ZnB4", coverArt: federalCover },
+  { title: "Chilli", artist: "SINN6R", src: "Test music/federal/Chilli [lfSPxpuiuFg].m4a", youtubeId: "lfSPxpuiuFg", coverArt: federalCover },
+  { title: "Personally", artist: "SINN6R", src: "Test music/federal/Personally [BW6b5Qh3vYg].m4a", youtubeId: "BW6b5Qh3vYg", coverArt: federalCover },
+  { title: "K On A Box", artist: "SINN6R", src: "Test music/federal/K On A Box [El4063uHaOY].m4a", youtubeId: "El4063uHaOY", coverArt: federalCover },
+  { title: "Dolls On The Floor", artist: "SINN6R", src: "Test music/federal/Dolls On The Floor [g4m3xqYbWtY].m4a", youtubeId: "g4m3xqYbWtY", coverArt: federalCover },
+  { title: "Label Dinner", artist: "SINN6R", src: "Test music/federal/Label Dinner [Dkd9jBvRjUE].m4a", youtubeId: "Dkd9jBvRjUE", coverArt: federalCover },
 ];
+
+const fatherTracks = [
+  { title: "father", artist: "Jim Legxacy", src: "Test music/father/father.mp3", coverArt: fatherCover },
+];
+
+const bbmTracks = [
+  { title: "context", artist: "Jim Legxacy", src: "Test music/bbm/context [4Ad6I0KX-UM] (1).m4a", coverArt: bbmCover },
+  { title: "stick", artist: "Jim Legxacy", src: "Test music/bbm/stick [VaD6p44l_ME] (1).m4a", coverArt: bbmCover },
+  { title: "new david bowie", artist: "Jim Legxacy", src: "Test music/bbm/new david bowie [CbLFEHG6dpY] (1).m4a", coverArt: bbmCover },
+  { title: "sun", artist: "Jim Legxacy, Fimiguerrero", src: "Test music/bbm/sun [SW5Eh2Gw1_U] (1).m4a", coverArt: bbmCover },
+  { title: "'06 wayne rooney'", artist: "Jim Legxacy", src: "Test music/bbm/_06 wayne rooney [Yq8EXOJbsCE] (1).m4a", coverArt: bbmCover },
+  { title: "issues of trust", artist: "Jim Legxacy", src: "Test music/bbm/issues of trust [hTiLIhr0ofU] (1).m4a", coverArt: bbmCover },
+  { title: "father", artist: "Jim Legxacy", src: "Test music/bbm/father [xSMlxQxD5to] (1).m4a", coverArt: bbmCover },
+  { title: "d.b.a.b", artist: "Jim Legxacy", src: "Test music/bbm/d.b.a.b [PFDyEQSB-nU] (1).m4a", coverArt: bbmCover },
+  { title: "big time forward", artist: "Jim Legxacy", src: "Test music/bbm/big time forward [tcsoGs1PKiU] (1).m4a", coverArt: bbmCover },
+  { title: "sos", artist: "Jim Legxacy", src: "Test music/bbm/sos [n5E6JyCk0rE] (1).m4a", coverArt: bbmCover },
+  { title: "i just banged a snus in canada water", artist: "Jim Legxacy", src: "Test music/bbm/i just banged a snus in canada water [TCNeHyjAZ6g] (1).m4a", coverArt: bbmCover },
+  { title: "dexters phone call", artist: "Jim Legxacy, dexter in the newsagent", src: "Test music/bbm/dexters phone call [ZB_kGiujAY0] (1).m4a", coverArt: bbmCover },
+  { title: "3x", artist: "Jim Legxacy, Dave", src: "Test music/bbm/3x [-P4rWrvhLLs] (1).m4a", coverArt: bbmCover },
+  { title: "tiger driver '91", artist: "Jim Legxacy", src: "Test music/bbm/tiger driver _91 [Tdm3DaAETeY] (1).m4a", coverArt: bbmCover },
+  { title: "brief", artist: "Jim Legxacy", src: "Test music/bbm/brief [2EJZ_KnDloE] (1).m4a", coverArt: bbmCover },
+]
+
+const allTracks = [...federalTracks, ...fatherTracks, ...bbmTracks];
 
 let playlist = allTracks.slice();
 let currentTrackIndex = 0;
-let activeCustomPlaylistId = null;
-
-function loadCustomPlaylists() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-  } catch (_error) {
-    return [];
-  }
-}
-
-function saveCustomPlaylists(playlists) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(playlists));
-}
-
-function getActiveCustomPlaylist() {
-  return loadCustomPlaylists().find((item) => item.id === activeCustomPlaylistId) || null;
-}
 
 function readUInt32BE(bytes, offset) {
   return (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
@@ -205,7 +212,20 @@ function updateTrackMeta() {
 }
 
 function setTrack(index, shouldAutoplay = false) {
-  if (!audio || !playlist.length) return;
+  if (!playlist.length) {
+    if (audio) {
+      audio.removeAttribute("src");
+      audio.load();
+    }
+    if (trackTitleEl) trackTitleEl.textContent = "Select a track";
+    if (trackArtistEl) trackArtistEl.textContent = "";
+    if (coverArtImage) setCoverArt(null);
+    if (playPauseBtn) playPauseBtn.disabled = true;
+    updateProgress();
+    return;
+  }
+
+  if (!audio) return;
 
   currentTrackIndex = (index + playlist.length) % playlist.length;
 
@@ -263,32 +283,7 @@ function buildPlaylist() {
     button.setAttribute("aria-label", `Play ${track.title}`);
     button.addEventListener("click", () => setTrack(index, true));
 
-    const action = document.createElement("button");
-    action.type = "button";
-    action.className = "track-action";
-
-    const custom = getActiveCustomPlaylist();
-    if (custom) {
-      action.textContent = "−";
-      action.title = `Remove ${track.title} from ${custom.name}`;
-      action.setAttribute("aria-label", action.title);
-      action.addEventListener("click", () => {
-        const playlists = loadCustomPlaylists();
-        const selected = playlists.find((item) => item.id === activeCustomPlaylistId);
-        if (selected) {
-          selected.trackIds = selected.trackIds.filter((id) => id !== track.youtubeId);
-          saveCustomPlaylists(playlists);
-          switchToCustomPlaylist(activeCustomPlaylistId);
-        }
-      });
-    } else {
-      action.textContent = "+";
-      action.title = "Add track to selected playlist";
-      action.setAttribute("aria-label", action.title);
-      action.addEventListener("click", () => addTrackToSelectedPlaylist(track.youtubeId));
-    }
-
-    row.append(button, action);
+    row.append(button);
     playlistContainer.appendChild(row);
   });
 
@@ -387,134 +382,24 @@ if (playPauseBtn) {
   playPauseBtn.disabled = true;
 }
 
-let targetCustomPlaylistId = null;
+const selectedPlaylist = new URLSearchParams(window.location.search).get("playlist");
+const selectedTracks = selectedPlaylist === "father"
+  ? fatherTracks
+  : selectedPlaylist === "federal"
+    ? federalTracks
+    : selectedPlaylist === "bbm"
+      ? bbmTracks
+      : allTracks;
 
-function populateCustomPlaylistSelect() {
-  if (!customPlaylistSelect) return;
-
-  const playlists = loadCustomPlaylists();
-  customPlaylistSelect.innerHTML = '<option value="all">All tracks</option>';
-
-  playlists.forEach((playlistItem) => {
-    const option = document.createElement("option");
-    option.value = playlistItem.id;
-    option.textContent = playlistItem.name;
-    customPlaylistSelect.appendChild(option);
-  });
-
-  if (targetCustomPlaylistId && !playlists.some((item) => item.id === targetCustomPlaylistId)) {
-    targetCustomPlaylistId = null;
-  }
-
-  if (customPlaylistSelect) {
-    customPlaylistSelect.value = activeCustomPlaylistId || "all";
-  }
-
-  if (targetPlaylistSelect) {
-    targetPlaylistSelect.innerHTML = '<option value="">No playlist</option>';
-    playlists.forEach((playlistItem) => {
-      const option = document.createElement("option");
-      option.value = playlistItem.id;
-      option.textContent = playlistItem.name;
-      targetPlaylistSelect.appendChild(option);
-    });
-
-    if (targetCustomPlaylistId) {
-      targetPlaylistSelect.value = targetCustomPlaylistId;
-    }
-  }
-
-  if (deletePlaylistBtn) {
-    deletePlaylistBtn.hidden = !activeCustomPlaylistId;
-  }
-}
-
-function switchToCustomPlaylist(id) {
-  const playlists = loadCustomPlaylists();
-
-  if (!id || id === "all") {
-    activeCustomPlaylistId = null;
-    playlist = allTracks.slice();
-  } else {
-    const selected = playlists.find((item) => item.id === id);
-    if (!selected) {
-      switchToCustomPlaylist("all");
-      return;
-    }
-
-    activeCustomPlaylistId = id;
-    targetCustomPlaylistId = id;
-    playlist = selected.trackIds
-      .map((trackId) => allTracks.find((track) => track.youtubeId === trackId))
-      .filter(Boolean);
-  }
-
-  currentTrackIndex = 0;
-  populateCustomPlaylistSelect();
-  buildPlaylist();
-  setTrack(0, false);
-  updateProgress();
-}
-
-function addTrackToSelectedPlaylist(trackId) {
-  const playlists = loadCustomPlaylists();
-  let targetId = targetPlaylistSelect?.value || targetCustomPlaylistId;
-
-  if (!targetId) {
-    targetId = playlists[0]?.id || null;
-  }
-
-  if (!targetId) {
-    window.alert("Create a custom playlist from the Home page first.");
-    return;
-  }
-
-  const selected = playlists.find((item) => item.id === targetId);
-  if (!selected) return;
-
-  if (!selected.trackIds.includes(trackId)) {
-    selected.trackIds.push(trackId);
-    saveCustomPlaylists(playlists);
-  }
-}
-
-if (customPlaylistSelect) {
-  customPlaylistSelect.addEventListener("change", (event) => {
-    switchToCustomPlaylist(event.target.value);
-  });
-}
-
-if (targetPlaylistSelect) {
-  targetPlaylistSelect.addEventListener("change", (event) => {
-    targetCustomPlaylistId = event.target.value || null;
-  });
-}
-
-if (deletePlaylistBtn) {
-  deletePlaylistBtn.addEventListener("click", () => {
-    if (!activeCustomPlaylistId) return;
-    const playlists = loadCustomPlaylists();
-    const selected = playlists.find((item) => item.id === activeCustomPlaylistId);
-    if (!window.confirm(`Delete "${selected?.name || "this playlist"}"?`)) return;
-
-    saveCustomPlaylists(playlists.filter((item) => item.id !== activeCustomPlaylistId));
-    switchToCustomPlaylist("all");
-  });
-}
+playlist = selectedTracks.slice();
+currentTrackIndex = 0;
+buildPlaylist();
+setTrack(0, false);
+updateProgress();
 
 (async () => {
-  for (let i = 0; i < allTracks.length; i += 1) {
-    allTracks[i] = await readTrackMetadata(allTracks[i]);
-  }
-
-  const requestedId = new URLSearchParams(window.location.search).get("playlist");
-  const requestedPlaylist = loadCustomPlaylists().find((item) => item.id === requestedId);
-
-  if (requestedPlaylist) {
-    targetCustomPlaylistId = requestedPlaylist.id;
-    switchToCustomPlaylist(requestedPlaylist.id);
-  } else {
-    targetCustomPlaylistId = loadCustomPlaylists()[0]?.id || null;
-    switchToCustomPlaylist("all");
+  for (let i = 0; i < selectedTracks.length; i += 1) {
+    await readTrackMetadata(selectedTracks[i]);
+    buildPlaylist();
   }
 })();

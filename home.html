@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="home.css">
 </head>
 <body>
-  <div>
+  <div class="home-header">
+    <a class="home-link" href="home.html" aria-label="Homepage">
+      <img src="favicrop.png" height="80vh" alt="Homepage">
+    </a>
     <form id="form">
       <div>
         <label for="search-input">
@@ -15,22 +18,32 @@
         </label>
         <input type="text" name="search" id="search-input" placeholder="Search...">
       </div>
+    </form>
   </div>
   <main class="home-content">
     <p>Admin</p>
 
-    <form id="createPlaylistForm" class="create-playlist-form">
-      <input type="text" id="playlistName" maxlength="40" placeholder="Playlist name" required aria-label="Playlist name">
-      <button type="submit">Create playlist</button>
-    </form>
-
     <div id="playlistGrid" class="playlist-grid" aria-live="polite">
-      <a class="playlist-card" href="playertest.html">
+      <a class="playlist-card" href="playertest.html?playlist=federal">
         <div class="cover">
           <img src="federal.png" alt="#FEDERAL cover art">
         </div>
         <div class="playlist-card-name">#FEDERAL</div>
         <small>SINN6R</small>
+      </a>
+      <a class="playlist-card" href="playertest.html?playlist=father">
+        <div class="cover">
+          <img src="father.jpg" alt="father cover art">
+        </div>
+        <div class="playlist-card-name">father</div>
+        <small>Jim Legxacy</small>
+      </a>
+      <a class="playlist-card" href="playertest.html?playlist=bbm">
+        <div class="cover">
+          <img src="bbm.jpg" alt="black british music cover art">
+        </div>
+        <div class="playlist-card-name">black british music (2025)</div>
+        <small>Jim Legxacy</small>
       </a>
     </div>
   </main>
