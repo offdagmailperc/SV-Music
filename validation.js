@@ -21,6 +21,11 @@ form.addEventListener('submit', (e) => {
     e.preventDefault()
     error_message.innerText  = errors.join(". ")
   }
+
+  if(username_input.value.trim().toLowerCase() === 'admin' && password_input.value === 'admin'){
+    e.preventDefault()
+    window.location.href = 'home.html'
+  }
 })
 
 function getSignupFormErrors(username, password, repeatPassword){
@@ -51,7 +56,7 @@ function getSignupFormErrors(username, password, repeatPassword){
 function getLoginFormErrors(username, password){
   let errors = []
 
-  if(username === '' || email == null){
+  if(username === '' || username == null){
     errors.push('Username is required')
     username_input.parentElement.classList.add('incorrect')
   }

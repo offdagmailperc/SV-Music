@@ -5,10 +5,20 @@ const totalTimeEl = document.getElementById("totalTime");
 const playPauseBtn = document.getElementById("playPauseBtn");
 const prevBtn = document.getElementById("prevBtn");
 const nextBtn = document.getElementById("nextBtn");
+const shuffleBtn = document.getElementById("shuffleBtn");
 const trackTitleEl = document.getElementById("trackTitle");
 const trackArtistEl = document.getElementById("trackArtist");
 const coverArtImage = document.getElementById("coverArtImage");
 const playlistContainer = document.getElementById("playlist");
+
+const playIconSrc = "play_arrow_24dp_E3E3E3_FILL0_wght400_GRAD0_opsz24.svg";
+const pauseIconSrc = "pause_24dp_FFC8C8_FILL0_wght400_GRAD0_opsz24.svg";
+
+function setPlayPauseIcon(isPlaying) {
+  if (!playPauseBtn) return;
+  playPauseBtn.innerHTML = `<img src="${isPlaying ? pauseIconSrc : playIconSrc}" alt="" aria-hidden="true">`;
+  playPauseBtn.setAttribute("aria-label", isPlaying ? "Pause audio" : "Play audio");
+}
 
 const defaultCover = "federal.png";
 const federalCover = defaultCover;
@@ -37,7 +47,7 @@ const bbmTracks = [
   { title: "stick", artist: "Jim Legxacy", src: "Test music/bbm/stick [VaD6p44l_ME] (1).m4a", coverArt: bbmCover },
   { title: "new david bowie", artist: "Jim Legxacy", src: "Test music/bbm/new david bowie [CbLFEHG6dpY] (1).m4a", coverArt: bbmCover },
   { title: "sun", artist: "Jim Legxacy, Fimiguerrero", src: "Test music/bbm/sun [SW5Eh2Gw1_U] (1).m4a", coverArt: bbmCover },
-  { title: "'06 wayne rooney'", artist: "Jim Legxacy", src: "Test music/bbm/_06 wayne rooney [Yq8EXOJbsCE] (1).m4a", coverArt: bbmCover },
+  { title: "'06 wayne rooney", artist: "Jim Legxacy", src: "Test music/bbm/_06 wayne rooney [Yq8EXOJbsCE] (1).m4a", coverArt: bbmCover },
   { title: "issues of trust", artist: "Jim Legxacy", src: "Test music/bbm/issues of trust [hTiLIhr0ofU] (1).m4a", coverArt: bbmCover },
   { title: "father", artist: "Jim Legxacy", src: "Test music/bbm/father [xSMlxQxD5to] (1).m4a", coverArt: bbmCover },
   { title: "d.b.a.b", artist: "Jim Legxacy", src: "Test music/bbm/d.b.a.b [PFDyEQSB-nU] (1).m4a", coverArt: bbmCover },
@@ -54,6 +64,7 @@ const allTracks = [...federalTracks, ...fatherTracks, ...bbmTracks];
 
 let playlist = allTracks.slice();
 let currentTrackIndex = 0;
+let shuffleEnabled = false;
 
 function readUInt32BE(bytes, offset) {
   return (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
@@ -247,9 +258,7 @@ function setTrack(index, shouldAutoplay = false) {
 
   if (shouldAutoplay) {
     audio.play().catch(() => {
-      if (playPauseBtn) {
-        playPauseBtn.textContent = "Play";
-      }
+      setPlayPauseIcon(false);
     });
   }
 }
@@ -318,14 +327,12 @@ async function togglePlay() {
     }
   } catch (error) {
     console.error("Audio playback failed:", error);
-    if (playPauseBtn) {
-      playPauseBtn.textContent = "Play";
-    }
+    setPlayPauseIcon(false);
   }
 }
 
 if (playPauseBtn) {
-  playPauseBtn.innerHTML = '<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>';
+  setPlayPauseIcon(false);
   playPauseBtn.addEventListener("click", togglePlay);
 }
 
@@ -337,6 +344,41 @@ if (nextBtn) {
   nextBtn.addEventListener("click", () => setTrack(currentTrackIndex + 1, true));
 }
 
+function updateShuffleButton() {
+  if (!shuffleBtn) return;
+
+  shuffleBtn.classList.toggle("is-active", shuffleEnabled);
+  shuffleBtn.setAttribute("aria-pressed", String(shuffleEnabled));
+  shuffleBtn.title = shuffleEnabled ? "Turn shuffle off" : "Shuffle playlist";
+}
+
+function toggleShuffle() {
+  if (playlist.length < 2) return;
+
+  const currentTrack = playlist[currentTrackIndex];
+  shuffleEnabled = !shuffleEnabled;
+
+  if (shuffleEnabled) {
+    const shuffled = playlist.slice();
+    for (let i = shuffled.length - 1; i > 0; i -= 1) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+      [shuffled[i], shuffled[randomIndex]] = [shuffled[randomIndex], shuffled[i]];
+    }
+    playlist = shuffled;
+  } else {
+    playlist = selectedTracks.slice();
+  }
+
+  currentTrackIndex = Math.max(0, playlist.indexOf(currentTrack));
+  buildPlaylist();
+  updateTrackMeta();
+  updateShuffleButton();
+}
+
+if (shuffleBtn) {
+  shuffleBtn.addEventListener("click", toggleShuffle);
+}
+
 if (audio) {
   audio.preload = "auto";
   audio.addEventListener("loadedmetadata", updateProgress);
@@ -344,25 +386,20 @@ if (audio) {
   audio.addEventListener("canplay", () => {
     if (playPauseBtn) {
       playPauseBtn.disabled = false;
-      playPauseBtn.textContent = "Play";
     }
   });
   audio.addEventListener("play", () => {
-    if (playPauseBtn) {
-      playPauseBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
-    }
+    setPlayPauseIcon(true);
   });
   audio.addEventListener("pause", () => {
-    if (playPauseBtn) {
-      playPauseBtn.innerHTML = '<svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7L8 5z"/></svg>';
-    }
+    setPlayPauseIcon(false);
   });
   audio.addEventListener("ended", () => {
     setTrack(currentTrackIndex + 1, true);
   });
   audio.addEventListener("error", () => {
+    setPlayPauseIcon(false);
     if (playPauseBtn) {
-      playPauseBtn.textContent = "Track unavailable";
       playPauseBtn.disabled = true;
     }
   });
@@ -383,7 +420,7 @@ if (playPauseBtn) {
 }
 
 const selectedPlaylist = new URLSearchParams(window.location.search).get("playlist");
-const selectedTracks = selectedPlaylist === "father"
+let selectedTracks = selectedPlaylist === "father"
   ? fatherTracks
   : selectedPlaylist === "federal"
     ? federalTracks
@@ -393,9 +430,56 @@ const selectedTracks = selectedPlaylist === "father"
 
 playlist = selectedTracks.slice();
 currentTrackIndex = 0;
+
+if (new URLSearchParams(window.location.search).get("shuffle") === "1") {
+  shuffleEnabled = true;
+  for (let i = playlist.length - 1; i > 0; i -= 1) {
+    const randomIndex = Math.floor(Math.random() * (i + 1));
+    [playlist[i], playlist[randomIndex]] = [playlist[randomIndex], playlist[i]];
+  }
+}
+
 buildPlaylist();
-setTrack(0, false);
+updateShuffleButton();
 updateProgress();
+
+function selectPlaylist(name, shouldShuffle = false) {
+  selectedTracks = name === "father"
+    ? fatherTracks
+    : name === "federal"
+      ? federalTracks
+      : name === "bbm"
+        ? bbmTracks
+        : allTracks;
+
+  playlist = selectedTracks.slice();
+  shuffleEnabled = shouldShuffle;
+
+  if (shuffleEnabled) {
+    for (let i = playlist.length - 1; i > 0; i -= 1) {
+      const randomIndex = Math.floor(Math.random() * (i + 1));
+      [playlist[i], playlist[randomIndex]] = [playlist[randomIndex], playlist[i]];
+    }
+  }
+
+  currentTrackIndex = 0;
+  buildPlaylist();
+  setTrack(0, true);
+  updateShuffleButton();
+
+  const playlistGrid = document.getElementById("playlistGrid");
+  const homePlayer = document.getElementById("homePlayer");
+  if (playlistGrid) playlistGrid.hidden = true;
+  if (homePlayer) homePlayer.hidden = false;
+}
+
+document.querySelectorAll("[data-playlist]").forEach((button) => {
+  button.addEventListener("click", () => selectPlaylist(button.dataset.playlist, false));
+});
+
+document.querySelectorAll("[data-shuffle-playlist]").forEach((button) => {
+  button.addEventListener("click", () => selectPlaylist(button.dataset.shufflePlaylist, true));
+});
 
 (async () => {
   for (let i = 0; i < selectedTracks.length; i += 1) {
